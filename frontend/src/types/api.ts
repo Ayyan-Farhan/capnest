@@ -1,6 +1,8 @@
 import type {
   AuditTransaction,
   DealMessageItem,
+  DealIntent,
+  DealRoomComposerMessageType,
   DealRoomSummary,
   EscrowVoucher,
   IncubatorInfo,
@@ -155,7 +157,7 @@ export interface StartupQaRequestPayload {
 
 export interface OpenDealRoomRequestPayload {
   startup_id: string
-  intent_type: 'FULL_ACQUISITION' | 'MAJORITY_BUYOUT' | 'ANCHOR_LEAD_SYNDICATE' | 'STRATEGIC_PILOT'
+  intent_type: DealIntent
   subject: string
   opening_message: string
   proposed_amount_pkr: number
@@ -164,7 +166,7 @@ export interface OpenDealRoomRequestPayload {
 }
 
 export interface DealRoomMessageRequestPayload {
-  message_type: 'MESSAGE' | 'FORMAL_OFFER' | 'COUNTER_OFFER'
+  message_type: DealRoomComposerMessageType
   body: string
   offer_amount_pkr?: number
   offer_equity_pct?: number

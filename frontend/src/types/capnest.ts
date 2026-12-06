@@ -337,6 +337,12 @@ export interface DealMessageItem {
   created_at: string
 }
 
+export type DealIntent = DealRoomSummary['intent_type']
+export type DealRoomComposerMessageType = Extract<
+  DealMessageItem['message_type'],
+  'MESSAGE' | 'FORMAL_OFFER' | 'COUNTER_OFFER'
+>
+
 export interface DealRoomSummary {
   id: string
   startup_id: string

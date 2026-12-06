@@ -56,7 +56,9 @@ export function StartupDetailPage() {
 
   // Direct Shark Buyout / Founder Deal Room Modal
   const [sharkModalOpen, setSharkModalOpen] = useState(false)
-  const [dealIntent, setDealIntent] = useState<'FULL_ACQUISITION' | 'MAJORITY_BUYOUT' | 'ANCHOR_LEAD_SYNDICATE' | 'STRATEGIC_PILOT'>('FULL_ACQUISITION')
+  const [dealIntent, setDealIntent] = useState<OpenDealRoomRequestPayload['intent_type']>(
+    'FULL_ACQUISITION'
+  )
   const [dealSubject, setDealSubject] = useState('')
   const [dealOfferPKR, setDealOfferPKR] = useState<number>(0)
   const [dealEquityPct, setDealEquityPct] = useState<number>(100)
