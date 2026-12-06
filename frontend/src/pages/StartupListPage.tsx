@@ -42,7 +42,7 @@ export function StartupListPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* NayaCapital-Inspired High-Contrast Deal Room Header */}
+      {/* High-contrast startup list header */}
       <div className="hero-naya-mesh rounded-3xl border border-[#BBF7D0] p-8 sm:p-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>

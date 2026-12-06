@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 
 /**
  * Hand-crafted interactive 3D-projected Emerald & Sovereign Gold Gyroscope Sculpture.
- * Directly honors NayaCapital's signature orbital centerpiece with smooth 60fps specular canvas rendering,
+ * Renders the orbital centerpiece with smooth 60fps specular canvas rendering,
  * mouse-reactive parallax tilt, and live Pakistani city micro-ticket pulse cards.
  */
 export function SovereignGyroscope() {

@@ -41,7 +41,7 @@
   }
 }
 
-/* Signature NayaCapital Sunlit Gold-Mint Atmospheric Hero Canvas */
+/* Sunlit gold-mint atmospheric hero canvas */
 .hero-naya-mesh {
   background-color: #fcfdfb;
   background-image:
@@ -168,7 +168,7 @@
   transform: translateY(-1px);
 }
 
-/* Unified NayaCapital Emerald & Deep Forest Surface Classes Across All Dashboards */
+/* Shared emerald and deep forest surface classes for dashboards */
 .surface-obsidian {
   border-radius: 1.5rem;
   background:

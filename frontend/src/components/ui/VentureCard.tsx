@@ -91,7 +91,7 @@ export function VentureCard({ startup }: { startup: StartupDeal }) {
         </div>
       </div>
 
-      {/* Progress Bar + Signature NayaCapital Gold Ticket Pill & Emerald CTA */}
+      {/* Progress bar, gold ticket pill, and emerald CTA */}
       <div className="mt-5 pt-3 border-t border-[#F1F5F2]">
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E8F3EC]">
           <div

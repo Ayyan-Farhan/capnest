@@ -57,7 +57,7 @@ export function LandingPage() {
 
   return (
     <div className="overflow-x-hidden">
-      {/* 1. SIGNATURE NAYACAPITAL SUNLIT GOLD-MINT HERO + 3D GYROSCOPE */}
+      {/* 1. Sunlit gold-mint hero and 3D gyroscope */}
       <section className="hero-naya-mesh relative border-b border-[#DCFCE7]/80 pt-10 pb-16 lg:pt-14 lg:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
