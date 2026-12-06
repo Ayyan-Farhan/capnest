@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-50: #f0fdf4;
+  --brand-100: #dcfce7;
+  --brand-200: #bbf7d0;
+  --brand-500: #22c55e;
+  --brand-600: #16a34a;
+  --brand-700: #15803d;
+  --brand-800: #166534;
+  --brand-900: #14532d;
+  --brand-950: #052e16;
+  --gold-light: #fef08a;
+  --gold: #facc15;
+  --gold-deep: #ca8a04;
+  --ink-primary: #0a0f0d;
+  --ink-secondary: #374151;
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--ink-primary);
+    background-color: #fafcfa;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  .num-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature NayaCapital Sunlit Gold-Mint Atmospheric Hero Canvas */
+.hero-naya-mesh {
+  background-color: #fcfdfb;
+  background-image:
+    radial-gradient(circle at 8% 16%, rgba(254, 240, 138, 0.52) 0%, rgba(254, 249, 195, 0.2) 28%, transparent 56%),
+    radial-gradient(circle at 86% 22%, rgba(187, 247, 208, 0.56) 0%, rgba(220, 252, 231, 0.24) 34%, transparent 62%),
+    radial-gradient(circle at 4% 88%, rgba(250, 204, 21, 0.22) 0%, transparent 40%),
+    linear-gradient(180deg, #ffffff 0%, #f6fbf7 100%);
+}
+
+/* Deep Forest Emerald + Gold High-Contrast Band (Signature Contrast) */
+.forest-stage {
+  background-color: #052e16;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 88% 100%, rgba(250, 204, 21, 0.14) 0%, transparent 48%),
+    linear-gradient(135deg, #063821 0%, #052e16 52%, #031d0f 100%);
+}
+
+.forest-glass-card {
+  background: rgba(20, 83, 45, 0.44);
+  border: 1px solid rgba(134, 239, 172, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+/* Frosted Sticky Navigation */
+.glass-nav {
+  background: rgba(252, 253, 251, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(22, 163, 74, 0.12);
+}
+
+/* Clean White Venture Cards with Top Emerald Accent & Tactile Hover */
+.venture-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e4ece7;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -6px rgba(5, 46, 22, 0.06);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+  overflow: hidden;
+}
+
+.venture-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 68%, #facc15 100%);
+}
+
+.venture-card:hover {
+  transform: translateY(-4px);
+  border-color: #86efac;
+  box-shadow: 0 20px 38px -14px rgba(22, 101, 52, 0.16);
+}
+
+/* Signature Tactile Buttons */
+.btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #1ea952 0%, #16a34a 55%, #15803d 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 10px 26px -6px rgba(22, 163, 74, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-emerald:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 30px -6px rgba(21, 128, 61, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  filter: brightness(1.03);
+}
+
+.btn-emerald:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-emerald:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  color: #052e16;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 8px 22px -6px rgba(234, 179, 8, 0.45);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  filter: brightness(1.03);
+}
+
+.btn-outline-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: #15803d;
+  border: 1.5px solid #16a34a;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: all 0.18s ease;
+}
+
+.btn-outline-emerald:hover {
+  background: #f0fdf4;
+  border-color: #15803d;
+  transform: translateY(-1px);
+}
+
+/* Unified NayaCapital Emerald & Deep Forest Surface Classes Across All Dashboards */
+.surface-obsidian {
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(22, 163, 74, 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(250, 204, 21, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #052e16 0%, #031d0f 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 40px -15px rgba(5, 46, 22, 0.35);
+}
+
+.surface-card {
+  background: #ffffff;
+  border: 1px solid #dcfce7;
+  border-radius: 1.35rem;
+  box-shadow: 0 4px 20px rgba(5, 46, 22, 0.04);
+}
+
+.btn-primary,
+.btn-obsidian {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -5px rgba(22, 163, 74, 0.42);
+  transition: all 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+  transform: translateY(-1px);
+}
+
+.btn-amber,
+.btn-copper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  color: #052e16;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -5px rgba(234, 179, 8, 0.4);
+  transition: all 0.18s ease;
+}
+
+.btn-copper:hover:not(:disabled),
+.btn-amber:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-ivory {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  background: #ffffff;
+  color: #052e16;
+  border: 1.5px solid #86efac;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: all 0.18s ease;
+}
+
+.btn-ivory:hover {
+  background: #f0fdf4;
+  border-color: #16a34a;
+}
+
+.input-field {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid #d1d5db;
+  background: #fafcfa;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  color: #0a0f0d;
+}
+
+.input-field:focus {
+  border-color: #16a34a;
+  background: #ffffff;
+  outline: none;
+}
+
+/* OCR Laser Scan Beam for CNIC Verification */
+@keyframes scanBeam {
+  0% {
+    top: 4%;
+    opacity: 0.9;
+  }
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.9;
+  }
+}
+
+.ocr-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #22c55e, #facc15, #22c55e, transparent);
+  box-shadow: 0 0 18px 3px rgba(34, 197, 94, 0.75);
+  animation: scanBeam 2.1s ease-in-out infinite;
+}
+
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
