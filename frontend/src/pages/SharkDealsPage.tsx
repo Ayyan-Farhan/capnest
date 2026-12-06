@@ -45,7 +45,7 @@ export function SharkDealsPage() {
   const [loading, setLoading] = useState(true)
 
   // Message / Counter-Offer Composer
-  const [msgMode, setMsgMode] = useState<'MESSAGE' | 'FORMAL_OFFER' | 'COUNTER_OFFER'>('MESSAGE')
+  const [msgMode, setMsgMode] = useState<DealRoomMessageRequestPayload['message_type']>('MESSAGE')
   const [msgBody, setMsgBody] = useState('')
   const [offerPKR, setOfferPKR] = useState<number>(95000000)
   const [offerEq, setOfferEq] = useState<number>(100)
