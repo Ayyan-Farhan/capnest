@@ -12,6 +12,40 @@ interface RegisterPayload {
   organization_name?: string
 }
 
+interface AuthTokenResponse {
+  access_token: string
+  token_type: string
+  user: UserProfile
+}
+
+interface RegisterResponse extends AuthTokenResponse {
+  message: string
+  email_delivery: OtpEmailDelivery
+  sandbox_otp_preview?: string
+}
+
+interface VerifyEmailResponse {
+  message: string
+  user: UserProfile
+}
+
+interface ResendOtpResponse {
+  message: string
+  email_delivery: OtpEmailDelivery
+  sandbox_otp_preview?: string
+}
+
+interface CurrentUserResponse {
+  user: UserProfile
+  stats: Record<string, number>
+}
+
+interface OtpEmailDelivery {
+  sent_via_smtp: boolean
+  channel: 'gmail_smtp' | 'sandbox_relay'
+  smtp_note?: string
+}
+
 interface AuthContextValue {
   user: UserProfile | null
   loading: boolean
@@ -39,7 +73,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return null
     }
     try {
-      const res = await api.get('/auth/me')
+      const res = await api.get<CurrentUserResponse>('/auth/me')
       setUser(res.data.user)
       return res.data.user
     } catch {
@@ -56,31 +90,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [refreshUser])
 
   const login = async (email: string, password: string): Promise<UserProfile> => {
-    const res = await api.post('/auth/login', { email, password })
+    const res = await api.post<AuthTokenResponse>('/auth/login', { email, password })
     setStoredToken(res.data.access_token)
     setUser(res.data.user)
     return res.data.user
   }
 
   const register = async (payload: RegisterPayload) => {
-    const res = await api.post('/auth/register', payload)
+    const res = await api.post<RegisterResponse>('/auth/register', payload)
     setStoredToken(res.data.access_token)
     setUser(res.data.user)
-    const otp = res.data.sandbox_otp_preview as string | undefined
+    const otp = res.data.sandbox_otp_preview
     setLastSandboxOtp(otp || null)
-    return { user: res.data.user as UserProfile, sandboxOtp: otp }
+    return { user: res.data.user, sandboxOtp: otp }
   }
 
   const verifyEmailOtp = async (email: string, otpCode: string): Promise<UserProfile> => {
-    const res = await api.post('/auth/verify-email', { email, otp_code: otpCode })
+    const res = await api.post<VerifyEmailResponse>('/auth/verify-email', {
+      email,
+      otp_code: otpCode,
+    })
     setUser(res.data.user)
     setLastSandboxOtp(null)
     return res.data.user
   }
 
   const resendOtp = async (email: string, purpose = 'verify_email') => {
-    const res = await api.post('/auth/resend-otp', { email, purpose })
-    const otp = res.data.sandbox_otp_preview as string | undefined
+    const res = await api.post<ResendOtpResponse>('/auth/resend-otp', { email, purpose })
+    const otp = res.data.sandbox_otp_preview
     if (otp) setLastSandboxOtp(otp)
     return { sandboxOtp: otp }
   }
