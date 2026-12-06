@@ -13,6 +13,8 @@ import {
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
 import api, { extractErrorMessage } from '../lib/api'
+import type { KYCDocumentForensics } from '../types/capnest'
+import type { MessageResponse } from '../types/api'
 
 interface OfficialPortal {
   id: string
@@ -22,6 +24,21 @@ interface OfficialPortal {
   secondary_url: string
   sms_method: string
   what_it_verifies: string
+}
+
+interface KycStatusResponse {
+  official_portals?: OfficialPortal[]
+  documents?: KYCDocumentForensics | null
+}
+
+interface OcrAnalyzeResponse {
+  extracted_cnic?: string | null
+  extracted_name?: string | null
+  extracted_dob?: string | null
+  extracted_expiry?: string | null
+  ocr_confidence_percent: number
+  nadra_decoded?: { region: string; gender: string; fbr_individual_ntn: string }
+  fbr_sms_command?: string
 }
 
 function formatCnicInput(val: string) {
@@ -50,10 +67,10 @@ export function KYCPage() {
   const [ocrScanning, setOcrScanning] = useState(false)
   const [ocrProgress, setOcrProgress] = useState(0)
   const [ocrResult, setOcrResult] = useState<{
-    extracted_cnic?: string
-    extracted_name?: string
-    extracted_dob?: string
-    extracted_expiry?: string
+    extracted_cnic?: string | null
+    extracted_name?: string | null
+    extracted_dob?: string | null
+    extracted_expiry?: string | null
     ocr_confidence_percent?: number
     nadra_decoded?: { region: string; gender: string; fbr_individual_ntn: string }
     fbr_sms_command?: string
@@ -73,7 +90,7 @@ export function KYCPage() {
   useEffect(() => {
     if (user?.full_name && !accountTitle) setAccountTitle(user.full_name)
     api
-      .get('/kyc/status')
+      .get<KycStatusResponse>('/kyc/status')
       .then((res) => {
         if (res.data.official_portals) setPortals(res.data.official_portals)
         if (res.data.documents) {
@@ -145,7 +162,7 @@ export function KYCPage() {
       await worker.terminate()
       const rawText = ret.data.text || ''
 
-      const res = await api.post('/kyc/ocr-analyze', {
+      const res = await api.post<OcrAnalyzeResponse>('/kyc/ocr-analyze', {
         ocr_raw_text: rawText,
         typed_cnic: cnic,
         typed_name: user?.full_name || accountTitle,
@@ -332,7 +349,7 @@ export function KYCPage() {
 
     setSubmitting(true)
     try {
-      const res = await api.post('/kyc/submit', {
+      const res = await api.post<MessageResponse>('/kyc/submit', {
         cnic,
         iban,
         account_title: accountTitle,

@@ -23,6 +23,14 @@ interface StageItem {
   output_documents: string[]
 }
 
+interface StatutoryDossier {
+  company_legal_name: string
+  generated_date: string
+  rto_jurisdiction: string
+  dossier_hash: string
+  documents: { doc_code: string; title: string; body: string }[]
+}
+
 export function FBRLaunchpadPage() {
   const [stages, setStages] = useState<StageItem[]>([])
   const [completedStages, setCompletedStages] = useState<number[]>([1])
@@ -35,16 +43,13 @@ export function FBRLaunchpadPage() {
   const [officerCnic, setOfficerCnic] = useState('61101-2948102-8')
   const [incubatorName, setIncubatorName] = useState('NIC Islamabad')
   const [generating, setGenerating] = useState(false)
-  const [dossier, setDossier] = useState<{
-    company_legal_name: string
-    generated_date: string
-    rto_jurisdiction: string
-    dossier_hash: string
-    documents: { doc_code: string; title: string; body: string }[]
-  } | null>(null)
+  const [dossier, setDossier] = useState<StatutoryDossier | null>(null)
 
   useEffect(() => {
-    api.get('/fbr/roadmap').then((res) => setStages(res.data.stages || [])).catch(() => {})
+    api
+      .get<{ stages: StageItem[] }>('/fbr/roadmap')
+      .then((res) => setStages(res.data.stages || []))
+      .catch(() => {})
   }, [])
 
   const toggleStage = (num: number) => {
@@ -57,7 +62,7 @@ export function FBRLaunchpadPage() {
     e.preventDefault()
     setGenerating(true)
     try {
-      const res = await api.post('/fbr/generate-dossier', {
+      const res = await api.post<StatutoryDossier>('/fbr/generate-dossier', {
         proposed_company_name: companyName,
         city,
         sector,

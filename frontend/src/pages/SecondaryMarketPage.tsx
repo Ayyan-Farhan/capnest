@@ -11,6 +11,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { api, extractApiError, formatPKR } from '../lib/api'
 import { PKR_AMOUNT_STEP_PKR } from '../lib/constants'
 import type { InvestmentPosition, SecondaryListing } from '../types/capnest'
+import type { InvestorPortfolioResponse, MessageResponse, SecondaryListingsResponse } from '../types/api'
 
 export const SecondaryMarketPage: React.FC = () => {
   const { user, refreshUser } = useAuth()
@@ -29,12 +30,12 @@ export const SecondaryMarketPage: React.FC = () => {
 
   const fetchBoard = useCallback(async () => {
     try {
-      const res = await api.get('/secondary/listings')
+      const res = await api.get<SecondaryListingsResponse>('/secondary/listings')
       setListings(res.data.items || [])
       if (user?.role === 'investor') {
-        const portRes = await api.get('/investments/portfolio')
+        const portRes = await api.get<InvestorPortfolioResponse>('/investments/portfolio')
         const eligible = (portRes.data.investments || []).filter(
-          (i: InvestmentPosition) =>
+          (i) =>
             i.allocation_type === 'spv_nominee' &&
             i.status !== 'refunded' &&
             i.status !== 'transferred_secondary'
@@ -68,7 +69,7 @@ export const SecondaryMarketPage: React.FC = () => {
     }
     setBuyingId(listing.id)
     try {
-      const res = await api.post(`/secondary/listings/${listing.id}/buy`)
+      const res = await api.post<MessageResponse>(`/secondary/listings/${listing.id}/buy`)
       toast.success(res.data.message)
       await Promise.all([fetchBoard(), refreshUser()])
     } catch (err) {
@@ -83,7 +84,7 @@ export const SecondaryMarketPage: React.FC = () => {
     if (!selectedInvId) return
     setSubmittingList(true)
     try {
-      const res = await api.post('/secondary/listings', {
+      const res = await api.post<MessageResponse>('/secondary/listings', {
         investment_id: selectedInvId,
         asking_price_pkr: askingPrice,
       })

@@ -9,6 +9,7 @@ import {
 } from '@heroicons/react/24/outline'
 import api, { extractErrorMessage, formatPKR } from '../lib/api'
 import { MIN_INVESTMENT_PKR, PKR_AMOUNT_STEP_PKR } from '../lib/constants'
+import type { MessageResponse } from '../types/api'
 
 const INCUBATOR_OPTIONS = [
   'NIC Islamabad',
@@ -130,7 +131,7 @@ export function StartupCreatePage() {
     }
     setSubmitting(true)
     try {
-      const res = await api.post('/startups', {
+      const res = await api.post<MessageResponse>('/startups', {
         name,
         tagline,
         sector,

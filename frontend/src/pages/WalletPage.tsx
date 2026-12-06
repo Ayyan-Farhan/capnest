@@ -16,6 +16,7 @@ import {
   PKR_AMOUNT_STEP_PKR,
 } from '../lib/constants'
 import type { AuditTransaction, EscrowVoucher } from '../types/capnest'
+import type { EscrowSummaryResponse, MessageResponse } from '../types/api'
 
 export const WalletPage: React.FC = () => {
   const { user, refreshUser } = useAuth()
@@ -35,7 +36,7 @@ export const WalletPage: React.FC = () => {
 
   const loadEscrow = useCallback(async () => {
     try {
-      const res = await api.get('/escrow/summary')
+      const res = await api.get<EscrowSummaryResponse>('/escrow/summary')
       setVouchers(res.data.vouchers || [])
       setTransactions(res.data.transactions || [])
       if (res.data.custodian_trust_bank) setCustodianBank(res.data.custodian_trust_bank)
@@ -54,7 +55,7 @@ export const WalletPage: React.FC = () => {
     e.preventDefault()
     setGenerating(true)
     try {
-      const res = await api.post('/escrow/vouchers', {
+      const res = await api.post<MessageResponse>('/escrow/vouchers', {
         amount_pkr: depositAmount,
         auto_settle_sandbox: instantSandboxSettle,
       })
@@ -69,7 +70,7 @@ export const WalletPage: React.FC = () => {
 
   const handleSettlePendingVoucher = async (voucherId: string) => {
     try {
-      const res = await api.post(`/escrow/vouchers/${voucherId}/settle`, {
+      const res = await api.post<MessageResponse>(`/escrow/vouchers/${voucherId}/settle`, {
         raast_stan: stanInputMap[voucherId] || undefined,
       })
       toast.success(res.data.message)

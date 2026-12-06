@@ -17,6 +17,7 @@ import type {
   StartupDeal,
   UserProfile,
 } from '../types/capnest'
+import type { MessageResponse } from '../types/api'
 
 interface AdminOverviewData {
   metrics: {
@@ -43,6 +44,19 @@ interface AdminOverviewData {
   human_command_policy?: string
 }
 
+interface BatchTriageResponse {
+  count?: number
+  message?: string
+  results: {
+    startup_id: string
+    startup_name: string
+    viability_score: number
+    priority_tier: string
+    verdict?: string
+    human_recommendation?: string
+  }[]
+}
+
 export const AdminDashboard: React.FC = () => {
   const [data, setData] = useState<AdminOverviewData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -64,7 +78,7 @@ export const AdminDashboard: React.FC = () => {
 
   const loadAdmin = useCallback(async () => {
     try {
-      const res = await api.get('/admin/overview')
+      const res = await api.get<AdminOverviewData>('/admin/overview')
       setData(res.data)
     } catch (err) {
       toast.error(extractApiError(err))
@@ -80,16 +94,9 @@ export const AdminDashboard: React.FC = () => {
   const runBatchSentinelTriage = async () => {
     setBatchRunning(true)
     try {
-      const res = await api.post('/agent/batch-triage')
+      const res = await api.post<BatchTriageResponse>('/agent/batch-triage')
       const items = (res.data.results || []).map(
-        (r: {
-          startup_id: string
-          startup_name: string
-          viability_score: number
-          priority_tier: string
-          verdict?: string
-          human_recommendation?: string
-        }) => ({
+        (r) => ({
           startup_id: r.startup_id,
           startup_name: r.startup_name,
           viability_score: r.viability_score,
@@ -118,7 +125,7 @@ export const AdminDashboard: React.FC = () => {
   const handleKycDecision = async (userId: string, decision: 'approve' | 'reject') => {
     setBusyId(userId)
     try {
-      const res = await api.post(`/admin/kyc/${userId}/review`, {
+      const res = await api.post<MessageResponse>(`/admin/kyc/${userId}/review`, {
         decision,
         reason: decision === 'reject' ? 'CNIC OCR / Live Selfie or IBAN title mismatch.' : undefined,
       })
@@ -134,7 +141,7 @@ export const AdminDashboard: React.FC = () => {
   const handleStartupDecision = async (startupId: string, decision: 'approve' | 'reject') => {
     setBusyId(startupId)
     try {
-      const res = await api.post(`/admin/startups/${startupId}/review`, {
+      const res = await api.post<MessageResponse>(`/admin/startups/${startupId}/review`, {
         decision,
         reason: decision === 'reject' ? 'Incomplete SECP CUIN, FBR Form 181, or ICAP audit pack.' : undefined,
       })
@@ -150,7 +157,7 @@ export const AdminDashboard: React.FC = () => {
   const handleMilestoneRelease = async (milestoneId: string, decision: 'approve' | 'reject') => {
     setBusyId(milestoneId)
     try {
-      const res = await api.post(`/admin/milestones/${milestoneId}/release`, {
+      const res = await api.post<MessageResponse>(`/admin/milestones/${milestoneId}/release`, {
         decision,
         human_notes:
           humanNotes[milestoneId] ||
@@ -176,7 +183,7 @@ export const AdminDashboard: React.FC = () => {
     if (!confirmed) return
     setBusyId(startup.id)
     try {
-      const res = await api.post(`/admin/startups/${startup.id}/freeze-refund`, {
+      const res = await api.post<MessageResponse>(`/admin/startups/${startup.id}/freeze-refund`, {
         reason: 'Material covenant breach / milestone governance failure',
       })
       toast.success(res.data.message)

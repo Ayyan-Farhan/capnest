@@ -12,6 +12,13 @@ import {
 import { useAuth } from '../contexts/AuthContext'
 import api, { extractErrorMessage, formatCompactPKR, formatPKR } from '../lib/api'
 import type { DealMessageItem, DealRoomSummary, StartupDeal } from '../types/capnest'
+import type {
+  DealRoomCreatedResponse,
+  DealRoomDetailResponse,
+  DealRoomsResponse,
+  MessageResponse,
+  StartupListResponse,
+} from '../types/api'
 
 export function SharkDealsPage() {
   const { user } = useAuth()
@@ -22,7 +29,7 @@ export function SharkDealsPage() {
   const [selectedId, setSelectedId] = useState<string | null>(searchParams.get('room'))
   const [detail, setDetail] = useState<{
     room: DealRoomSummary
-    startup: StartupDeal
+    startup: Pick<StartupDeal, 'id' | 'name'> & Partial<StartupDeal>
     messages: DealMessageItem[]
     tag_along_waterfall: DealRoomSummary['tag_along_waterfall']
   } | null>(null)
@@ -51,7 +58,7 @@ export function SharkDealsPage() {
       return
     }
     try {
-      const res = await api.get('/deals/rooms')
+      const res = await api.get<DealRoomsResponse>('/deals/rooms')
       const list: DealRoomSummary[] = res.data.rooms || []
       setRooms(list)
       if (!selectedId && list.length > 0) {
@@ -65,7 +72,7 @@ export function SharkDealsPage() {
   }, [user, selectedId])
 
   useEffect(() => {
-    api.get('/startups').then((r) => {
+    api.get<StartupListResponse>('/startups').then((r) => {
       const items: StartupDeal[] = r.data.items || []
       setStartups(items)
       if (items[0]) setNewStartupId(items[0].id)
@@ -76,7 +83,7 @@ export function SharkDealsPage() {
   useEffect(() => {
     if (!selectedId || !user) return
     api
-      .get(`/deals/rooms/${selectedId}`)
+      .get<DealRoomDetailResponse>(`/deals/rooms/${selectedId}`)
       .then((res) => {
         setDetail(res.data)
         if (res.data.room?.proposed_amount_pkr) setOfferPKR(res.data.room.proposed_amount_pkr)
@@ -90,7 +97,7 @@ export function SharkDealsPage() {
     if (!selectedId || !msgBody.trim()) return
     setSending(true)
     try {
-      await api.post(`/deals/rooms/${selectedId}/messages`, {
+      await api.post<MessageResponse>(`/deals/rooms/${selectedId}/messages`, {
         message_type: msgMode,
         body: msgBody.trim(),
         offer_amount_pkr: msgMode === 'MESSAGE' ? undefined : offerPKR,
@@ -98,7 +105,7 @@ export function SharkDealsPage() {
       })
       setMsgBody('')
       toast.success(msgMode === 'MESSAGE' ? 'Message sent' : 'Structured Term Sheet transmitted')
-      const refreshed = await api.get(`/deals/rooms/${selectedId}`)
+      const refreshed = await api.get<DealRoomDetailResponse>(`/deals/rooms/${selectedId}`)
       setDetail(refreshed.data)
       await loadRooms()
     } catch (err) {
@@ -111,9 +118,9 @@ export function SharkDealsPage() {
   const handleDecision = async (decision: 'ACCEPTED_IN_ESCROW' | 'DECLINED') => {
     if (!selectedId) return
     try {
-      const res = await api.post(`/deals/rooms/${selectedId}/decision`, { decision })
+      const res = await api.post<MessageResponse>(`/deals/rooms/${selectedId}/decision`, { decision })
       toast.success(res.data.message)
-      const refreshed = await api.get(`/deals/rooms/${selectedId}`)
+      const refreshed = await api.get<DealRoomDetailResponse>(`/deals/rooms/${selectedId}`)
       setDetail(refreshed.data)
       await loadRooms()
     } catch (err) {
@@ -124,7 +131,7 @@ export function SharkDealsPage() {
   const handleCreateRoom = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      const res = await api.post('/deals/rooms', {
+      const res = await api.post<DealRoomCreatedResponse>('/deals/rooms', {
         startup_id: newStartupId,
         intent_type: newIntent,
         subject: newSubject,

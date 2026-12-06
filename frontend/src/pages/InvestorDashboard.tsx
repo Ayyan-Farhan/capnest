@@ -15,28 +15,18 @@ import { CertificateModal } from '../components/ui/CertificateModal'
 import { useAuth } from '../contexts/AuthContext'
 import { api, extractApiError, formatCompactPKR, formatPKR } from '../lib/api'
 import type { CertificateDossier, InvestmentPosition } from '../types/capnest'
-
-interface PortfolioSummary {
-  total_committed_pkr: number
-  escrow_protected_pkr: number
-  deployed_in_ventures_pkr: number
-  available_escrow_balance_pkr: number
-  active_positions_count: number
-  fbr_filer: boolean
-  estimated_cgt_rate_percent: number
-  syndicate_carry_percent: number
-}
+import type { InvestorPortfolioResponse, MessageResponse } from '../types/api'
 
 export const InvestorDashboard: React.FC = () => {
   const { user } = useAuth()
-  const [summary, setSummary] = useState<PortfolioSummary | null>(null)
+  const [summary, setSummary] = useState<InvestorPortfolioResponse['summary'] | null>(null)
   const [positions, setPositions] = useState<InvestmentPosition[]>([])
   const [loading, setLoading] = useState(true)
   const [activeCertificate, setActiveCertificate] = useState<CertificateDossier | null>(null)
 
   const loadPortfolio = useCallback(async () => {
     try {
-      const res = await api.get('/investments/portfolio')
+      const res = await api.get<InvestorPortfolioResponse>('/investments/portfolio')
       setSummary(res.data.summary)
       setPositions(res.data.investments || [])
     } catch (err) {
@@ -52,7 +42,7 @@ export const InvestorDashboard: React.FC = () => {
 
   const openCertificate = async (invId: string) => {
     try {
-      const res = await api.get(`/investments/${invId}/certificate`)
+      const res = await api.get<CertificateDossier>(`/investments/${invId}/certificate`)
       setActiveCertificate(res.data)
     } catch (err) {
       toast.error(extractApiError(err))
@@ -61,7 +51,7 @@ export const InvestorDashboard: React.FC = () => {
 
   const handleQuickVote = async (milestoneId: string, vote: 'approve' | 'dispute') => {
     try {
-      const res = await api.post(`/milestones/${milestoneId}/vote`, {
+      const res = await api.post<MessageResponse>(`/milestones/${milestoneId}/vote`, {
         vote,
         comment:
           vote === 'approve'

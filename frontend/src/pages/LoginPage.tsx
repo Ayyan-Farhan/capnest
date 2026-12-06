@@ -11,6 +11,7 @@ import {
 import { CapNestLogo } from '../components/layout/CapNestLogo'
 import { useAuth } from '../contexts/AuthContext'
 import { api, extractApiError } from '../lib/api'
+import type { MessageResponse, OtpPreviewResponse } from '../types/api'
 
 const DEMO_ACCOUNTS = [
   {
@@ -107,7 +108,7 @@ export const LoginPage: React.FC = () => {
       return
     }
     try {
-      const res = await api.post('/auth/resend-otp', {
+      const res = await api.post<OtpPreviewResponse>('/auth/resend-otp', {
         email: resetEmail.trim(),
         purpose: 'reset_password',
       })
@@ -121,7 +122,7 @@ export const LoginPage: React.FC = () => {
 
   const confirmPasswordReset = async () => {
     try {
-      await api.post('/auth/reset-password', {
+      await api.post<MessageResponse>('/auth/reset-password', {
         email: resetEmail.trim(),
         otp_code: resetOtp.trim(),
         new_password: resetNewPassword,

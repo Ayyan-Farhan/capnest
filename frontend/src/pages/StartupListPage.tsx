@@ -8,6 +8,7 @@ import {
 } from '@heroicons/react/24/outline'
 import api, { formatCompactPKR } from '../lib/api'
 import type { StartupDeal } from '../types/capnest'
+import type { StartupListResponse } from '../types/api'
 import { VentureCard } from '../components/ui/VentureCard'
 
 const SECTORS = ['All', 'AgriTech', 'HealthTech', 'Climate & Energy', 'FinTech', 'B2B SaaS', 'EdTech']
@@ -24,7 +25,7 @@ export function StartupListPage() {
   useEffect(() => {
     setLoading(true)
     api
-      .get('/startups', {
+      .get<StartupListResponse>('/startups', {
         params: {
           sector: sector === 'All' ? undefined : sector,
           shariah_only: shariahOnly || undefined,

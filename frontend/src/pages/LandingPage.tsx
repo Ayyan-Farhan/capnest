@@ -20,6 +20,7 @@ import {
   PKR_AMOUNT_STEP_PKR,
 } from '../lib/constants'
 import type { IncubatorInfo, StartupDeal } from '../types/capnest'
+import type { IncubatorListResponse, StartupListResponse } from '../types/api'
 import { SovereignGyroscope } from '../components/ui/SovereignGyroscope'
 import { VentureCard } from '../components/ui/VentureCard'
 
@@ -31,11 +32,11 @@ export function LandingPage() {
 
   useEffect(() => {
     api
-      .get('/startups')
+      .get<StartupListResponse>('/startups')
       .then((res) => setStartups((res.data.items || []).slice(0, 6)))
       .catch(() => {})
     api
-      .get('/ecosystem/incubators')
+      .get<IncubatorListResponse>('/ecosystem/incubators')
       .then((res) => setIncubators(res.data.incubators || []))
       .catch(() => {})
   }, [])

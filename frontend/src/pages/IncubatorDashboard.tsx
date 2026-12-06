@@ -9,6 +9,7 @@ import {
 import { useAuth } from '../contexts/AuthContext'
 import { api, extractApiError, formatCompactPKR, formatPKR } from '../lib/api'
 import type { IncubatorHub, StartupDeal } from '../types/capnest'
+import type { MessageResponse } from '../types/api'
 
 interface IncubatorMetrics {
   cohort_ventures_count: number
@@ -34,7 +35,11 @@ export const IncubatorDashboard: React.FC = () => {
 
   const loadPortal = useCallback(async () => {
     try {
-      const res = await api.get('/incubator/dashboard')
+      const res = await api.get<{
+        metrics: IncubatorMetrics
+        ventures: StartupDeal[]
+        incubators_registry: IncubatorHub[]
+      }>('/incubator/dashboard')
       setMetrics(res.data.metrics)
       setVentures(res.data.ventures || [])
       setRegistry(res.data.incubators_registry || [])
@@ -54,7 +59,7 @@ export const IncubatorDashboard: React.FC = () => {
     if (!endorseTarget) return
     setSubmitting(true)
     try {
-      const res = await api.post(`/incubator/startups/${endorseTarget.id}/endorse`, {
+      const res = await api.post<MessageResponse>(`/incubator/startups/${endorseTarget.id}/endorse`, {
         incubator_name: endorseHub,
         endorsement_note: endorseNote.trim(),
         psf_grant_eligible: psfEligible,
