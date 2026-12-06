@@ -11,6 +11,8 @@ import type {
   StartupDeal,
 } from './capnest'
 
+export type SelfRegisterRole = 'investor' | 'founder' | 'incubator'
+
 export interface LoginRequestPayload {
   email: string
   password: string
@@ -20,7 +22,7 @@ export interface RegisterRequestPayload extends LoginRequestPayload {
   full_name: string
   phone?: string
   city?: string
-  role: 'investor' | 'founder' | 'incubator'
+  role: SelfRegisterRole
   organization_name?: string
 }
 
