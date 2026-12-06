@@ -6,7 +6,7 @@ import {
   ShieldCheckIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline'
-import { formatCompactPKR } from '../../lib/api'
+import { formatCompactPKR, formatPKR } from '../../lib/api'
 import type { StartupDeal } from '../../types/capnest'
 
 export function VentureCard({ startup }: { startup: StartupDeal }) {
@@ -109,7 +109,7 @@ export function VentureCard({ startup }: { startup: StartupDeal }) {
 
         <div className="mt-4 flex items-center justify-between gap-2.5">
           <span className="rounded-full bg-[#FEF08A] px-3.5 py-1.5 num-mono text-xs font-bold text-[#713F12]">
-            From Rs {minTicket.toLocaleString('en-PK')}
+            From {formatPKR(minTicket, { maximumFractionDigits: 3 })}
           </span>
           <span className="btn-emerald flex-1 py-2 px-4 text-xs">
             View &amp; Invest

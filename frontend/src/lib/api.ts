@@ -45,9 +45,12 @@ export function extractApiError(
 
 export const extractErrorMessage = extractApiError
 
-export function formatPKR(amount: number | undefined | null): string {
+export function formatPKR(
+  amount: number | undefined | null,
+  options: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
+): string {
   const num = Number(amount || 0)
-  return `Rs ${num.toLocaleString('en-PK', { maximumFractionDigits: 0 })}`
+  return `Rs ${num.toLocaleString('en-PK', options)}`
 }
 
 export function formatCompactPKR(amount: number | undefined | null): string {

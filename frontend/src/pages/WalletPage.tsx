@@ -155,7 +155,7 @@ export const WalletPage: React.FC = () => {
                         : 'bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]'
                     }`}
                   >
-                    Rs {preset.toLocaleString('en-PK')}
+                    {formatPKR(preset, { maximumFractionDigits: 3 })}
                   </button>
                 ))}
               </div>

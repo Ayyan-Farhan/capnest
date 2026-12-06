@@ -302,7 +302,7 @@ export function LandingPage() {
                           : 'bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]'
                       }`}
                     >
-                      Rs {v.toLocaleString('en-PK')}
+                      {formatPKR(v, { maximumFractionDigits: 3 })}
                     </button>
                   ))}
                 </div>

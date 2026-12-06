@@ -662,7 +662,7 @@ export function StartupDetailPage() {
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span>Enter Investment Amount (PKR)</span>
                   <span className="rounded-full bg-[#FEF08A] px-2.5 py-0.5 num-mono font-bold text-[#713F12]">
-                    Min Rs {minTicket.toLocaleString('en-PK')}
+                    Min {formatPKR(minTicket, { maximumFractionDigits: 3 })}
                   </span>
                 </div>
                 <input
@@ -686,7 +686,7 @@ export function StartupDetailPage() {
                           : 'bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]'
                       }`}
                     >
-                      Rs {q.toLocaleString('en-PK')}
+                      {formatPKR(q, { maximumFractionDigits: 3 })}
                     </button>
                   ))}
                 </div>
