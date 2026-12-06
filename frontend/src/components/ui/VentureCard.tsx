@@ -7,11 +7,12 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline'
 import { formatCompactPKR, formatPKR } from '../../lib/api'
+import { MIN_INVESTMENT_PKR } from '../../lib/constants'
 import type { StartupDeal } from '../../types/capnest'
 
 export function VentureCard({ startup }: { startup: StartupDeal }) {
   const pct = Math.min(100, Math.max(0, startup.progress_percent || 0))
-  const minTicket = Math.max(500, startup.min_investment || 500)
+  const minTicket = Math.max(MIN_INVESTMENT_PKR, startup.min_investment || MIN_INVESTMENT_PKR)
 
   return (
     <Link

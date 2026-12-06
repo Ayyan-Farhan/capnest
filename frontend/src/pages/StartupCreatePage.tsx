@@ -8,6 +8,7 @@ import {
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline'
 import api, { extractErrorMessage, formatPKR } from '../lib/api'
+import { MIN_INVESTMENT_PKR, PKR_AMOUNT_STEP_PKR } from '../lib/constants'
 
 const INCUBATOR_OPTIONS = [
   'NIC Islamabad',
@@ -51,7 +52,7 @@ export function StartupCreatePage() {
   const [instrument, setInstrument] = useState<'diminishing_musharakah_revshare' | 'spv_musharakah_equity'>('diminishing_musharakah_revshare')
   const [fundingGoal, setFundingGoal] = useState(10000000)
   const [equityOffered, setEquityOffered] = useState(10)
-  const [minInvestment, setMinInvestment] = useState(500)
+  const [minInvestment, setMinInvestment] = useState(MIN_INVESTMENT_PKR)
   const [revSharePct, setRevSharePct] = useState(6.0)
   const [returnCap, setReturnCap] = useState(1.85)
   const [monthlyRev, setMonthlyRev] = useState(1450000)
@@ -148,7 +149,7 @@ export function StartupCreatePage() {
         deal_instrument: instrument,
         funding_goal: Number(fundingGoal),
         equity_offered: Number(equityOffered),
-        min_investment: Math.max(500, Number(minInvestment)),
+        min_investment: Math.max(MIN_INVESTMENT_PKR, Number(minInvestment)),
         revenue_share_percent: Number(revSharePct),
         return_cap_multiple: Number(returnCap),
         monthly_revenue_pkr: Number(monthlyRev),
@@ -477,8 +478,8 @@ export function StartupCreatePage() {
                 </label>
                 <input
                   type="number"
-                  min={500}
-                  step={500}
+                  min={MIN_INVESTMENT_PKR}
+                  step={PKR_AMOUNT_STEP_PKR}
                   value={minInvestment}
                   onChange={(e) => setMinInvestment(Number(e.target.value))}
                   className="mt-1 w-full rounded-xl border border-[#16A34A] bg-[#F0FDF4] px-3.5 py-2.5 num-mono text-sm font-bold text-[#052E16]"

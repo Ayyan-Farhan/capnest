@@ -9,6 +9,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
 import { api, extractApiError, formatPKR } from '../lib/api'
+import { PKR_AMOUNT_STEP_PKR } from '../lib/constants'
 import type { InvestmentPosition, SecondaryListing } from '../types/capnest'
 
 export const SecondaryMarketPage: React.FC = () => {
@@ -256,7 +257,7 @@ export const SecondaryMarketPage: React.FC = () => {
                   <input
                     type="number"
                     min={5000}
-                    step={500}
+                    step={PKR_AMOUNT_STEP_PKR}
                     required
                     value={askingPrice}
                     onChange={(e) => setAskingPrice(Number(e.target.value))}

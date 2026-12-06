@@ -13,6 +13,12 @@ import {
   UserGroupIcon,
 } from '@heroicons/react/24/outline'
 import api, { formatCompactPKR, formatPKR } from '../lib/api'
+import {
+  DEFAULT_INVESTMENT_PKR,
+  INVESTMENT_TICKET_PRESETS_PKR,
+  MIN_INVESTMENT_PKR,
+  PKR_AMOUNT_STEP_PKR,
+} from '../lib/constants'
 import type { IncubatorInfo, StartupDeal } from '../types/capnest'
 import { SovereignGyroscope } from '../components/ui/SovereignGyroscope'
 import { VentureCard } from '../components/ui/VentureCard'
@@ -20,7 +26,7 @@ import { VentureCard } from '../components/ui/VentureCard'
 export function LandingPage() {
   const [startups, setStartups] = useState<StartupDeal[]>([])
   const [incubators, setIncubators] = useState<IncubatorInfo[]>([])
-  const [ticketPKR, setTicketPKR] = useState<number>(1000)
+  const [ticketPKR, setTicketPKR] = useState<number>(DEFAULT_INVESTMENT_PKR)
   const [monthlyRevPKR, setMonthlyRevPKR] = useState<number>(3200000)
 
   useEffect(() => {
@@ -283,15 +289,15 @@ export function LandingPage() {
                 </div>
                 <input
                   type="range"
-                  min={500}
+                  min={MIN_INVESTMENT_PKR}
                   max={250000}
-                  step={500}
+                  step={PKR_AMOUNT_STEP_PKR}
                   value={ticketPKR}
                   onChange={(e) => setTicketPKR(Number(e.target.value))}
                   className="mt-2 h-2 w-full cursor-pointer accent-[#16A34A]"
                 />
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {[500, 1000, 2500, 5000, 25000, 100000].map((v) => (
+                  {INVESTMENT_TICKET_PRESETS_PKR.map((v) => (
                     <button
                       key={v}
                       type="button"

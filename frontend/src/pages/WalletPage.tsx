@@ -9,6 +9,12 @@ import {
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
 import { api, extractApiError, formatPKR } from '../lib/api'
+import {
+  DEFAULT_INVESTMENT_PKR,
+  INVESTMENT_TICKET_PRESETS_PKR,
+  MIN_INVESTMENT_PKR,
+  PKR_AMOUNT_STEP_PKR,
+} from '../lib/constants'
 import type { AuditTransaction, EscrowVoucher } from '../types/capnest'
 
 export const WalletPage: React.FC = () => {
@@ -22,7 +28,7 @@ export const WalletPage: React.FC = () => {
   const [loading, setLoading] = useState(true)
 
   // Frictionless Micro-Ticket Escrow Voucher Form (starts at Rs 500!)
-  const [depositAmount, setDepositAmount] = useState<number>(1000)
+  const [depositAmount, setDepositAmount] = useState<number>(DEFAULT_INVESTMENT_PKR)
   const [instantSandboxSettle, setInstantSandboxSettle] = useState<boolean>(true)
   const [stanInputMap, setStanInputMap] = useState<Record<string, string>>({})
   const [generating, setGenerating] = useState(false)
@@ -136,15 +142,15 @@ export const WalletPage: React.FC = () => {
               </label>
               <input
                 type="number"
-                min={500}
-                step={500}
+                min={MIN_INVESTMENT_PKR}
+                step={PKR_AMOUNT_STEP_PKR}
                 required
                 value={depositAmount}
                 onChange={(e) => setDepositAmount(Number(e.target.value))}
                 className="w-full rounded-xl border-2 border-[#BBF7D0] bg-[#FAFCFA] px-4 py-3 num-mono text-xl font-bold text-[#0A0F0D] focus:border-[#16A34A] focus:bg-white focus:outline-none"
               />
               <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {[500, 1000, 2500, 5000, 25000, 100000].map((preset) => (
+                {INVESTMENT_TICKET_PRESETS_PKR.map((preset) => (
                   <button
                     key={preset}
                     type="button"

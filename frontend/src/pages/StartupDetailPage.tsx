@@ -18,6 +18,12 @@ import {
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
 import api, { extractErrorMessage, formatCompactPKR, formatPKR } from '../lib/api'
+import {
+  DEFAULT_INVESTMENT_PKR,
+  MIN_INVESTMENT_PKR,
+  PKR_AMOUNT_STEP_PKR,
+  STARTUP_QUICK_TICKET_PRESETS_PKR,
+} from '../lib/constants'
 import type { MilestoneEscrowAudit, StartupDeal } from '../types/capnest'
 
 export function StartupDetailPage() {
@@ -28,7 +34,7 @@ export function StartupDetailPage() {
   const [startup, setStartup] = useState<StartupDeal | null>(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'thesis' | 'milestones' | 'sentinel' | 'fbr' | 'qa'>('thesis')
-  const [amountPKR, setAmountPKR] = useState<number>(1000)
+  const [amountPKR, setAmountPKR] = useState<number>(DEFAULT_INVESTMENT_PKR)
   const [investing, setInvesting] = useState(false)
   const [qaText, setQaText] = useState('')
   const [postingQa, setPostingQa] = useState(false)
@@ -51,7 +57,12 @@ export function StartupDetailPage() {
       const res = await api.get(`/startups/${id}`)
       const stp: StartupDeal = res.data
       setStartup(stp)
-      setAmountPKR((prev) => Math.max(stp.min_investment || 500, prev < 500 ? 1000 : prev))
+      setAmountPKR((prev) =>
+        Math.max(
+          stp.min_investment || MIN_INVESTMENT_PKR,
+          prev < MIN_INVESTMENT_PKR ? DEFAULT_INVESTMENT_PKR : prev
+        )
+      )
       if (!dealSubject) {
         setDealSubject(`Strategic Acquisition / Direct Diligence — ${stp.name}`)
         setDealOfferPKR(stp.acquisition_ask_pkr || Math.round((stp.pre_money_valuation || 60000000) * 1.25))
@@ -189,8 +200,10 @@ export function StartupDetailPage() {
     )
   }
 
-  const minTicket = Math.max(500, startup.min_investment || 500)
-  const quickTickets = Array.from(new Set([minTicket, 1000, 2500, 5000, 25000])).filter((v) => v >= minTicket)
+  const minTicket = Math.max(MIN_INVESTMENT_PKR, startup.min_investment || MIN_INVESTMENT_PKR)
+  const quickTickets = Array.from(new Set([minTicket, ...STARTUP_QUICK_TICKET_PRESETS_PKR])).filter(
+    (v) => v >= minTicket
+  )
   const poolSharePct = ((amountPKR / Math.max(1, startup.funding_goal)) * startup.equity_offered).toFixed(4)
   const targetMusharakah = Math.round(amountPKR * (startup.return_cap_multiple || 1.85))
   const aiAudit = startup.ai_audit
@@ -668,7 +681,7 @@ export function StartupDetailPage() {
                 <input
                   type="number"
                   min={minTicket}
-                  step={500}
+                  step={PKR_AMOUNT_STEP_PKR}
                   value={amountPKR}
                   onChange={(e) => setAmountPKR(Math.max(0, Number(e.target.value)))}
                   className="mt-2 w-full rounded-xl border-2 border-[#BBF7D0] bg-[#FAFCFA] px-4 py-3 num-mono text-xl font-bold text-[#0A0F0D] focus:border-[#16A34A] focus:bg-white focus:outline-none"
