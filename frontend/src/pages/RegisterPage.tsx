@@ -11,7 +11,7 @@ import {
 import { CapNestLogo } from '../components/layout/CapNestLogo'
 import { useAuth } from '../contexts/AuthContext'
 import { extractApiError } from '../lib/api'
-import type { UserRole } from '../types/capnest'
+import type { RegisterRequestPayload } from '../types/api'
 
 const PAKISTAN_CITIES = [
   'Islamabad',
@@ -30,7 +30,7 @@ export const RegisterPage: React.FC = () => {
   const { register } = useAuth()
   const navigate = useNavigate()
 
-  const [role, setRole] = useState<UserRole>('investor')
+  const [role, setRole] = useState<RegisterRequestPayload['role']>('investor')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('+92-300-')
@@ -94,19 +94,19 @@ export const RegisterPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             {
-              id: 'investor' as UserRole,
+              id: 'investor' as RegisterRequestPayload['role'],
               title: 'Citizen / Angel Investor',
               desc: 'Invest from PKR 5,000 via Single-Line Nominee SPVs & Musharakah.',
               icon: UserGroupIcon,
             },
             {
-              id: 'founder' as UserRole,
+              id: 'founder' as RegisterRequestPayload['role'],
               title: 'Startup Founder',
               desc: 'Register your SECP (Pvt.) Ltd. venture & unlock PSF 30% grants.',
               icon: BriefcaseIcon,
             },
             {
-              id: 'incubator' as UserRole,
+              id: 'incubator' as RegisterRequestPayload['role'],
               title: 'NIC / BIC Partner',
               desc: 'Verify cohort alumni & publish official due-diligence endorsements.',
               icon: AcademicCapIcon,

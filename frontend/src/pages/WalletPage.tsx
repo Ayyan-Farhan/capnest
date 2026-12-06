@@ -8,7 +8,7 @@ import {
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import { api, extractApiError, formatPKR } from '../lib/api'
+import { api, extractApiError, formatPKR, type ApiResponse } from '../lib/api'
 import {
   DEFAULT_INVESTMENT_PKR,
   INVESTMENT_TICKET_PRESETS_PKR,
@@ -16,7 +16,12 @@ import {
   PKR_AMOUNT_STEP_PKR,
 } from '../lib/constants'
 import type { AuditTransaction, EscrowVoucher } from '../types/capnest'
-import type { EscrowSummaryResponse, MessageResponse } from '../types/api'
+import type {
+  EscrowSummaryResponse,
+  GenerateVoucherRequestPayload,
+  MessageResponse,
+  SettleVoucherRequestPayload,
+} from '../types/api'
 
 export const WalletPage: React.FC = () => {
   const { user, refreshUser } = useAuth()
@@ -55,7 +60,11 @@ export const WalletPage: React.FC = () => {
     e.preventDefault()
     setGenerating(true)
     try {
-      const res = await api.post<MessageResponse>('/escrow/vouchers', {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        GenerateVoucherRequestPayload
+      >('/escrow/vouchers', {
         amount_pkr: depositAmount,
         auto_settle_sandbox: instantSandboxSettle,
       })
@@ -70,7 +79,11 @@ export const WalletPage: React.FC = () => {
 
   const handleSettlePendingVoucher = async (voucherId: string) => {
     try {
-      const res = await api.post<MessageResponse>(`/escrow/vouchers/${voucherId}/settle`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        SettleVoucherRequestPayload
+      >(`/escrow/vouchers/${voucherId}/settle`, {
         raast_stan: stanInputMap[voucherId] || undefined,
       })
       toast.success(res.data.message)

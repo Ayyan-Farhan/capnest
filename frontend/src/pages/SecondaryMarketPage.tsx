@@ -8,10 +8,15 @@ import {
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import { api, extractApiError, formatPKR } from '../lib/api'
+import { api, extractApiError, formatPKR, type ApiResponse } from '../lib/api'
 import { PKR_AMOUNT_STEP_PKR } from '../lib/constants'
 import type { InvestmentPosition, SecondaryListing } from '../types/capnest'
-import type { InvestorPortfolioResponse, MessageResponse, SecondaryListingsResponse } from '../types/api'
+import type {
+  CreateSecondaryListingRequestPayload,
+  InvestorPortfolioResponse,
+  MessageResponse,
+  SecondaryListingsResponse,
+} from '../types/api'
 
 export const SecondaryMarketPage: React.FC = () => {
   const { user, refreshUser } = useAuth()
@@ -84,7 +89,11 @@ export const SecondaryMarketPage: React.FC = () => {
     if (!selectedInvId) return
     setSubmittingList(true)
     try {
-      const res = await api.post<MessageResponse>('/secondary/listings', {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        CreateSecondaryListingRequestPayload
+      >('/secondary/listings', {
         investment_id: selectedInvId,
         asking_price_pkr: askingPrice,
       })

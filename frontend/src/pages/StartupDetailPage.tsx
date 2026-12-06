@@ -17,7 +17,12 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import api, { extractErrorMessage, formatCompactPKR, formatPKR } from '../lib/api'
+import api, {
+  extractErrorMessage,
+  formatCompactPKR,
+  formatPKR,
+  type ApiResponse,
+} from '../lib/api'
 import {
   DEFAULT_INVESTMENT_PKR,
   MIN_INVESTMENT_PKR,
@@ -25,7 +30,14 @@ import {
   STARTUP_QUICK_TICKET_PRESETS_PKR,
 } from '../lib/constants'
 import type { MilestoneEscrowAudit, StartupDeal } from '../types/capnest'
-import type { DealRoomCreatedResponse, MessageResponse } from '../types/api'
+import type {
+  CastMilestoneVoteRequestPayload,
+  CreateInvestmentRequestPayload,
+  DealRoomCreatedResponse,
+  MessageResponse,
+  OpenDealRoomRequestPayload,
+  StartupQaRequestPayload,
+} from '../types/api'
 
 export function StartupDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -102,7 +114,11 @@ export function StartupDetailPage() {
 
     setInvesting(true)
     try {
-      const res = await api.post<MessageResponse>('/investments', {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        CreateInvestmentRequestPayload
+      >('/investments', {
         startup_id: startup?.id,
         amount_pkr: amountPKR,
         preferred_structure: 'auto',
@@ -119,7 +135,11 @@ export function StartupDetailPage() {
 
   const handleVote = async (milestoneId: string, vote: 'approve' | 'dispute') => {
     try {
-      const res = await api.post<MessageResponse>(`/milestones/${milestoneId}/vote`, { vote })
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        CastMilestoneVoteRequestPayload
+      >(`/milestones/${milestoneId}/vote`, { vote })
       toast.success(res.data.message)
       await loadStartup()
     } catch (err) {
@@ -154,7 +174,11 @@ export function StartupDetailPage() {
     setPostingQa(true)
     try {
       const entryType = user.id === startup.founder_id ? 'founder_update' : 'question'
-      await api.post<MessageResponse>(`/startups/${startup.id}/qa`, {
+      await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        StartupQaRequestPayload
+      >(`/startups/${startup.id}/qa`, {
         entry_type: entryType,
         content: qaText.trim(),
       })
@@ -177,7 +201,11 @@ export function StartupDetailPage() {
     if (!startup) return
     setOpeningDeal(true)
     try {
-      const res = await api.post<DealRoomCreatedResponse>('/deals/rooms', {
+      const res = await api.post<
+        DealRoomCreatedResponse,
+        ApiResponse<DealRoomCreatedResponse>,
+        OpenDealRoomRequestPayload
+      >('/deals/rooms', {
         startup_id: startup.id,
         intent_type: dealIntent,
         subject: dealSubject,

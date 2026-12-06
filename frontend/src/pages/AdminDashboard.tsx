@@ -9,7 +9,7 @@ import {
   ShieldCheckIcon,
   XCircleIcon,
 } from '@heroicons/react/24/outline'
-import { api, extractApiError, formatCompactPKR, formatPKR } from '../lib/api'
+import { api, extractApiError, formatCompactPKR, formatPKR, type ApiResponse } from '../lib/api'
 import type {
   AuditTransaction,
   MilestoneEscrowAudit,
@@ -17,7 +17,12 @@ import type {
   StartupDeal,
   UserProfile,
 } from '../types/capnest'
-import type { MessageResponse } from '../types/api'
+import type {
+  AdminReleaseRequestPayload,
+  AdminReviewRequestPayload,
+  FreezeRefundRequestPayload,
+  MessageResponse,
+} from '../types/api'
 
 interface AdminOverviewData {
   metrics: {
@@ -125,7 +130,11 @@ export const AdminDashboard: React.FC = () => {
   const handleKycDecision = async (userId: string, decision: 'approve' | 'reject') => {
     setBusyId(userId)
     try {
-      const res = await api.post<MessageResponse>(`/admin/kyc/${userId}/review`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        AdminReviewRequestPayload
+      >(`/admin/kyc/${userId}/review`, {
         decision,
         reason: decision === 'reject' ? 'CNIC OCR / Live Selfie or IBAN title mismatch.' : undefined,
       })
@@ -141,7 +150,11 @@ export const AdminDashboard: React.FC = () => {
   const handleStartupDecision = async (startupId: string, decision: 'approve' | 'reject') => {
     setBusyId(startupId)
     try {
-      const res = await api.post<MessageResponse>(`/admin/startups/${startupId}/review`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        AdminReviewRequestPayload
+      >(`/admin/startups/${startupId}/review`, {
         decision,
         reason: decision === 'reject' ? 'Incomplete SECP CUIN, FBR Form 181, or ICAP audit pack.' : undefined,
       })
@@ -157,7 +170,11 @@ export const AdminDashboard: React.FC = () => {
   const handleMilestoneRelease = async (milestoneId: string, decision: 'approve' | 'reject') => {
     setBusyId(milestoneId)
     try {
-      const res = await api.post<MessageResponse>(`/admin/milestones/${milestoneId}/release`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        AdminReleaseRequestPayload
+      >(`/admin/milestones/${milestoneId}/release`, {
         decision,
         human_notes:
           humanNotes[milestoneId] ||
@@ -183,7 +200,11 @@ export const AdminDashboard: React.FC = () => {
     if (!confirmed) return
     setBusyId(startup.id)
     try {
-      const res = await api.post<MessageResponse>(`/admin/startups/${startup.id}/freeze-refund`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        FreezeRefundRequestPayload
+      >(`/admin/startups/${startup.id}/freeze-refund`, {
         reason: 'Material covenant breach / milestone governance failure',
       })
       toast.success(res.data.message)

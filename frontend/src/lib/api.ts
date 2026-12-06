@@ -1,4 +1,6 @@
-import axios from 'axios'
+import axios, { type AxiosResponse } from 'axios'
+
+export type ApiResponse<T> = AxiosResponse<T>
 
 const TOKEN_STORAGE_KEY = 'capnest_access_token'
 

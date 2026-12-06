@@ -8,8 +8,12 @@ import {
   UserCircleIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import { api, extractApiError, formatPKR } from '../lib/api'
-import type { MessageResponse } from '../types/api'
+import { api, extractApiError, formatPKR, type ApiResponse } from '../lib/api'
+import type {
+  ChangePasswordRequestPayload,
+  MessageResponse,
+  UpdateProfileRequestPayload,
+} from '../types/api'
 
 const PAKISTAN_CITIES = [
   'Islamabad',
@@ -47,7 +51,11 @@ export const ProfilePage: React.FC = () => {
     e.preventDefault()
     setSavingProfile(true)
     try {
-      const res = await api.put<MessageResponse>('/auth/profile', {
+      const res = await api.put<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        UpdateProfileRequestPayload
+      >('/auth/profile', {
         full_name: fullName.trim(),
         phone: phone.trim(),
         city,
@@ -69,7 +77,11 @@ export const ProfilePage: React.FC = () => {
     e.preventDefault()
     setSavingPw(true)
     try {
-      const res = await api.post<MessageResponse>('/auth/change-password', {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        ChangePasswordRequestPayload
+      >('/auth/change-password', {
         current_password: currentPassword,
         new_password: newPassword,
       })

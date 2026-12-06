@@ -8,7 +8,8 @@ import {
   PrinterIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline'
-import api, { extractErrorMessage, formatPKR } from '../lib/api'
+import api, { extractErrorMessage, formatPKR, type ApiResponse } from '../lib/api'
+import type { GenerateDossierRequestPayload } from '../types/api'
 
 interface StageItem {
   stage: number
@@ -62,7 +63,11 @@ export function FBRLaunchpadPage() {
     e.preventDefault()
     setGenerating(true)
     try {
-      const res = await api.post<StatutoryDossier>('/fbr/generate-dossier', {
+      const res = await api.post<
+        StatutoryDossier,
+        ApiResponse<StatutoryDossier>,
+        GenerateDossierRequestPayload
+      >('/fbr/generate-dossier', {
         proposed_company_name: companyName,
         city,
         sector,

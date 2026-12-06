@@ -12,9 +12,13 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import api, { extractErrorMessage } from '../lib/api'
+import api, { extractErrorMessage, type ApiResponse } from '../lib/api'
 import type { KYCDocumentForensics } from '../types/capnest'
-import type { MessageResponse } from '../types/api'
+import type {
+  KycOcrAnalyzeRequestPayload,
+  KycSubmitRequestPayload,
+  MessageResponse,
+} from '../types/api'
 
 interface OfficialPortal {
   id: string
@@ -162,7 +166,11 @@ export function KYCPage() {
       await worker.terminate()
       const rawText = ret.data.text || ''
 
-      const res = await api.post<OcrAnalyzeResponse>('/kyc/ocr-analyze', {
+      const res = await api.post<
+        OcrAnalyzeResponse,
+        ApiResponse<OcrAnalyzeResponse>,
+        KycOcrAnalyzeRequestPayload
+      >('/kyc/ocr-analyze', {
         ocr_raw_text: rawText,
         typed_cnic: cnic,
         typed_name: user?.full_name || accountTitle,
@@ -349,7 +357,11 @@ export function KYCPage() {
 
     setSubmitting(true)
     try {
-      const res = await api.post<MessageResponse>('/kyc/submit', {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        KycSubmitRequestPayload
+      >('/kyc/submit', {
         cnic,
         iban,
         account_title: accountTitle,

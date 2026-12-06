@@ -10,13 +10,21 @@ import {
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import api, { extractErrorMessage, formatCompactPKR, formatPKR } from '../lib/api'
+import api, {
+  extractErrorMessage,
+  formatCompactPKR,
+  formatPKR,
+  type ApiResponse,
+} from '../lib/api'
 import type { DealMessageItem, DealRoomSummary, StartupDeal } from '../types/capnest'
 import type {
   DealRoomCreatedResponse,
   DealRoomDetailResponse,
+  DealRoomDecisionRequestPayload,
+  DealRoomMessageRequestPayload,
   DealRoomsResponse,
   MessageResponse,
+  OpenDealRoomRequestPayload,
   StartupListResponse,
 } from '../types/api'
 
@@ -46,7 +54,9 @@ export function SharkDealsPage() {
   // New Deal Room Modal
   const [newOpen, setNewOpen] = useState(false)
   const [newStartupId, setNewStartupId] = useState('')
-  const [newIntent, setNewIntent] = useState('FULL_ACQUISITION')
+  const [newIntent, setNewIntent] = useState<OpenDealRoomRequestPayload['intent_type']>(
+    'FULL_ACQUISITION'
+  )
   const [newSubject, setNewSubject] = useState('100% Strategic Acquisition & Scale-Up Proposal')
   const [newOffer, setNewOffer] = useState<number>(95000000)
   const [newEq, setNewEq] = useState<number>(100)
@@ -97,7 +107,11 @@ export function SharkDealsPage() {
     if (!selectedId || !msgBody.trim()) return
     setSending(true)
     try {
-      await api.post<MessageResponse>(`/deals/rooms/${selectedId}/messages`, {
+      await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        DealRoomMessageRequestPayload
+      >(`/deals/rooms/${selectedId}/messages`, {
         message_type: msgMode,
         body: msgBody.trim(),
         offer_amount_pkr: msgMode === 'MESSAGE' ? undefined : offerPKR,
@@ -118,7 +132,11 @@ export function SharkDealsPage() {
   const handleDecision = async (decision: 'ACCEPTED_IN_ESCROW' | 'DECLINED') => {
     if (!selectedId) return
     try {
-      const res = await api.post<MessageResponse>(`/deals/rooms/${selectedId}/decision`, { decision })
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        DealRoomDecisionRequestPayload
+      >(`/deals/rooms/${selectedId}/decision`, { decision })
       toast.success(res.data.message)
       const refreshed = await api.get<DealRoomDetailResponse>(`/deals/rooms/${selectedId}`)
       setDetail(refreshed.data)
@@ -131,7 +149,11 @@ export function SharkDealsPage() {
   const handleCreateRoom = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      const res = await api.post<DealRoomCreatedResponse>('/deals/rooms', {
+      const res = await api.post<
+        DealRoomCreatedResponse,
+        ApiResponse<DealRoomCreatedResponse>,
+        OpenDealRoomRequestPayload
+      >('/deals/rooms', {
         startup_id: newStartupId,
         intent_type: newIntent,
         subject: newSubject,
@@ -444,7 +466,7 @@ export function SharkDealsPage() {
                   <select
                     value={newIntent}
                     onChange={(e) => {
-                      const val = e.target.value
+                      const val = e.target.value as OpenDealRoomRequestPayload['intent_type']
                       setNewIntent(val)
                       if (val === 'FULL_ACQUISITION') setNewEq(100)
                       else if (val === 'MAJORITY_BUYOUT') setNewEq(51)

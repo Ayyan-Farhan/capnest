@@ -7,9 +7,9 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import { api, extractApiError, formatCompactPKR, formatPKR } from '../lib/api'
+import { api, extractApiError, formatCompactPKR, formatPKR, type ApiResponse } from '../lib/api'
 import type { IncubatorHub, StartupDeal } from '../types/capnest'
-import type { MessageResponse } from '../types/api'
+import type { IncubatorEndorseRequestPayload, MessageResponse } from '../types/api'
 
 interface IncubatorMetrics {
   cohort_ventures_count: number
@@ -59,7 +59,11 @@ export const IncubatorDashboard: React.FC = () => {
     if (!endorseTarget) return
     setSubmitting(true)
     try {
-      const res = await api.post<MessageResponse>(`/incubator/startups/${endorseTarget.id}/endorse`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        IncubatorEndorseRequestPayload
+      >(`/incubator/startups/${endorseTarget.id}/endorse`, {
         incubator_name: endorseHub,
         endorsement_note: endorseNote.trim(),
         psf_grant_eligible: psfEligible,

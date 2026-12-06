@@ -10,9 +10,14 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../contexts/AuthContext'
-import { api, extractApiError, formatCompactPKR, formatPKR } from '../lib/api'
+import { api, extractApiError, formatCompactPKR, formatPKR, type ApiResponse } from '../lib/api'
 import type { MilestoneItem, StartupDeal } from '../types/capnest'
-import type { MessageResponse, StartupListResponse } from '../types/api'
+import type {
+  CompleteSecpRequestPayload,
+  MessageResponse,
+  StartupListResponse,
+  SubmitMilestoneProofRequestPayload,
+} from '../types/api'
 
 export const FounderDashboard: React.FC = () => {
   const { user } = useAuth()
@@ -54,7 +59,11 @@ export const FounderDashboard: React.FC = () => {
     if (!proofModalMs) return
     setSubmittingProof(true)
     try {
-      const res = await api.post<MessageResponse>(`/milestones/${proofModalMs.id}/submit`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        SubmitMilestoneProofRequestPayload
+      >(`/milestones/${proofModalMs.id}/submit`, {
         proof_url: proofUrl.trim(),
         proof_summary: proofSummary.trim(),
         vendor_utilization_pkr: vendorUtilPkr,
@@ -75,7 +84,11 @@ export const FounderDashboard: React.FC = () => {
     if (!secpModalStp) return
     setSubmittingSecp(true)
     try {
-      const res = await api.put<MessageResponse>(`/startups/${secpModalStp.id}/secp-complete`, {
+      const res = await api.put<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        CompleteSecpRequestPayload
+      >(`/startups/${secpModalStp.id}/secp-complete`, {
         legal_entity_name: legalName.trim(),
         secp_cuin: cuin.trim(),
         fbr_ntn: ntn.trim(),

@@ -13,9 +13,19 @@ import {
 } from '@heroicons/react/24/outline'
 import { CertificateModal } from '../components/ui/CertificateModal'
 import { useAuth } from '../contexts/AuthContext'
-import { api, extractApiError, formatCompactPKR, formatPKR } from '../lib/api'
+import {
+  api,
+  extractApiError,
+  formatCompactPKR,
+  formatPKR,
+  type ApiResponse,
+} from '../lib/api'
 import type { CertificateDossier, InvestmentPosition } from '../types/capnest'
-import type { InvestorPortfolioResponse, MessageResponse } from '../types/api'
+import type {
+  CastMilestoneVoteRequestPayload,
+  InvestorPortfolioResponse,
+  MessageResponse,
+} from '../types/api'
 
 export const InvestorDashboard: React.FC = () => {
   const { user } = useAuth()
@@ -51,7 +61,11 @@ export const InvestorDashboard: React.FC = () => {
 
   const handleQuickVote = async (milestoneId: string, vote: 'approve' | 'dispute') => {
     try {
-      const res = await api.post<MessageResponse>(`/milestones/${milestoneId}/vote`, {
+      const res = await api.post<
+        MessageResponse,
+        ApiResponse<MessageResponse>,
+        CastMilestoneVoteRequestPayload
+      >(`/milestones/${milestoneId}/vote`, {
         vote,
         comment:
           vote === 'approve'
