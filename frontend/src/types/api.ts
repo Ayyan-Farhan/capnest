@@ -226,6 +226,14 @@ export interface StartupListResponse {
   incubators?: IncubatorInfo[]
 }
 
+export interface StartupListQueryParams {
+  sector?: string
+  shariah_only?: boolean
+  incubator_only?: boolean
+  instrument?: StartupDeal['deal_instrument']
+  search?: string
+}
+
 export interface IncubatorListResponse {
   incubators: IncubatorInfo[]
 }

@@ -8,7 +8,7 @@ import {
 } from '@heroicons/react/24/outline'
 import api, { formatCompactPKR } from '../lib/api'
 import type { StartupDeal } from '../types/capnest'
-import type { StartupListResponse } from '../types/api'
+import type { StartupListQueryParams, StartupListResponse } from '../types/api'
 import { VentureCard } from '../components/ui/VentureCard'
 
 const SECTORS = ['All', 'AgriTech', 'HealthTech', 'Climate & Energy', 'FinTech', 'B2B SaaS', 'EdTech']
@@ -20,19 +20,20 @@ export function StartupListPage() {
   const [search, setSearch] = useState('')
   const [shariahOnly, setShariahOnly] = useState(false)
   const [nicOnly, setNicOnly] = useState(false)
-  const [instrument, setInstrument] = useState('all')
+  const [instrument, setInstrument] = useState<'all' | StartupDeal['deal_instrument']>('all')
 
   useEffect(() => {
     setLoading(true)
+    const params: StartupListQueryParams = {
+      sector: sector === 'All' ? undefined : sector,
+      shariah_only: shariahOnly || undefined,
+      incubator_only: nicOnly || undefined,
+      instrument: instrument === 'all' ? undefined : instrument,
+      search: search.trim() || undefined,
+    }
     api
       .get<StartupListResponse>('/startups', {
-        params: {
-          sector: sector === 'All' ? undefined : sector,
-          shariah_only: shariahOnly || undefined,
-          incubator_only: nicOnly || undefined,
-          instrument: instrument === 'all' ? undefined : instrument,
-          search: search.trim() || undefined,
-        },
+        params,
       })
       .then((res) => setStartups(res.data.items || []))
       .finally(() => setLoading(false))
@@ -88,7 +89,9 @@ export function StartupListPage() {
 
           <select
             value={instrument}
-            onChange={(e) => setInstrument(e.target.value)}
+            onChange={(e) =>
+              setInstrument(e.target.value as 'all' | StartupDeal['deal_instrument'])
+            }
             className="rounded-xl border border-[#D1D5DB] bg-white px-3.5 py-2.5 text-sm font-medium text-[#111827] focus:border-[#16A34A] focus:outline-none"
           >
             <option value="all">All Deal Structures</option>
