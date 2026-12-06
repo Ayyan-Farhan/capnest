@@ -8,6 +8,7 @@ import type {
   IncubatorInfo,
   InvestmentPosition,
   SecondaryListing,
+  StartupSubmissionStatus,
   StartupDeal,
 } from './capnest'
 
@@ -104,7 +105,7 @@ export interface StartupCreateRequestPayload {
   incubator_name: string
   story: string
   business_model: string
-  incorporation_status: 'pvt_ltd_registered' | 'incorporation_in_progress'
+  incorporation_status: StartupSubmissionStatus
   secp_cuin?: string
   fbr_ntn?: string
   corporate_iban?: string
@@ -112,7 +113,7 @@ export interface StartupCreateRequestPayload {
   icap_auditor_name: string
   audit_status: string
   statutory_docs: { label: string; filename: string }[]
-  deal_instrument: 'diminishing_musharakah_revshare' | 'spv_musharakah_equity'
+  deal_instrument: StartupDeal['deal_instrument']
   funding_goal: number
   equity_offered: number
   min_investment: number

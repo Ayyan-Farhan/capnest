@@ -9,6 +9,7 @@ import {
 } from '@heroicons/react/24/outline'
 import api, { extractErrorMessage, formatPKR, type ApiResponse } from '../lib/api'
 import { MIN_INVESTMENT_PKR, PKR_AMOUNT_STEP_PKR } from '../lib/constants'
+import type { StartupDeal, StartupSubmissionStatus } from '../types/capnest'
 import type { MessageResponse, StartupCreateRequestPayload } from '../types/api'
 
 const INCUBATOR_OPTIONS = [
@@ -40,7 +41,7 @@ export function StartupCreatePage() {
   const [businessModel, setBusinessModel] = useState('')
 
   // Step 2: Strict SECP, FBR & ICAP Statutory Gate
-  const [incStatus, setIncStatus] = useState<'pvt_ltd_registered' | 'incorporation_in_progress'>('pvt_ltd_registered')
+  const [incStatus, setIncStatus] = useState<StartupSubmissionStatus>('pvt_ltd_registered')
   const [secpCuin, setSecpCuin] = useState('0261940')
   const [fbrNtn, setFbrNtn] = useState('8492014-7')
   const [corporateIban, setCorporateIban] = useState('PK54MEZN0009182736450192')
@@ -50,7 +51,9 @@ export function StartupCreatePage() {
   const [uploadedDocs, setUploadedDocs] = useState<{ label: string; filename: string }[]>([])
 
   // Step 3: Round Terms, Rs 500+ Micro-Ticket, Shariah & Shark M&A
-  const [instrument, setInstrument] = useState<'diminishing_musharakah_revshare' | 'spv_musharakah_equity'>('diminishing_musharakah_revshare')
+  const [instrument, setInstrument] = useState<StartupDeal['deal_instrument']>(
+    'diminishing_musharakah_revshare'
+  )
   const [fundingGoal, setFundingGoal] = useState(10000000)
   const [equityOffered, setEquityOffered] = useState(10)
   const [minInvestment, setMinInvestment] = useState(MIN_INVESTMENT_PKR)

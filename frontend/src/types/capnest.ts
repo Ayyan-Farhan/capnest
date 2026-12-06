@@ -1,4 +1,8 @@
 export type UserRole = 'investor' | 'founder' | 'incubator' | 'admin'
+export type StartupSubmissionStatus = Exclude<
+  StartupDeal['incorporation_status'],
+  'smc_converting'
+>
 
 export interface UserProfile {
   id: string
